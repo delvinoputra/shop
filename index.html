@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moke Sasimo | Premium Traditional Spirit</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Alpine.js CDN -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;600&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a0a0a;
+            color: #ffffff;
+        }
+        .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+        .accent-color {
+            color: #D4AF37;
+        }
+        .bg-accent {
+            background-color: #D4AF37;
+        }
+        .border-accent {
+            border-color: #D4AF37;
+        }
+    </style>
+</head>
+<body x-data="{ ageVerified: false }" :class="{ 'overflow-hidden': !ageVerified }">
+
+    <!-- Age Verification Modal -->
+    <div x-show="!ageVerified" 
+         class="fixed inset-0 z-[100] flex items-center justify-center bg-black bg-opacity-95 px-4"
+         x-transition:enter="transition ease-out duration-300"
+         x-transition:enter-start="opacity-0"
+         x-transition:leave="transition ease-in duration-300"
+         x-transition:leave-end="opacity-0">
+        
+        <div class="max-w-md w-full bg-zinc-900 border border-zinc-800 p-8 text-center rounded-2xl shadow-2xl">
+            <h2 class="text-3xl font-serif mb-4 accent-color">Moke Sasimo</h2>
+            <p class="text-zinc-400 mb-8 leading-relaxed">
+                Anda harus berusia minimal **21 tahun** atau lebih untuk memasuki situs ini. Silakan verifikasi usia Anda.
+            </p>
+            <div class="flex flex-col gap-3">
+                <button @click="ageVerified = true" 
+                        class="bg-accent text-black font-bold py-3 rounded-lg hover:bg-yellow-600 transition duration-300">
+                    SAYA BERUSIA 21+
+                </button>
+                <button onclick="window.location.href='https://www.google.com'" 
+                        class="text-zinc-500 hover:text-white transition py-2 text-sm">
+                    SAYA DI BAWAH 21 TAHUN
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="p-6 flex justify-between items-center border-b border-zinc-800 sticky top-0 bg-black/80 backdrop-blur-md z-50">
+        <div class="text-2xl font-serif accent-color tracking-widest">MOKE SASIMO</div>
+        <div class="hidden md:flex space-x-8 text-sm uppercase tracking-widest">
+            <a href="#home" class="hover:text-[#D4AF37] transition">Home</a>
+            <a href="#collection" class="hover:text-[#D4AF37] transition">Collection</a>
+            <a href="#footer" class="hover:text-[#D4AF37] transition">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="home" class="relative h-[80vh] flex items-center justify-center text-center overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent to-black z-10"></div>
+        <!-- Placeholder Image for Hero -->
+        <img src="Gemini_Generated_Image_7bpv5i7bpv5i7bpv.png" 
+             alt="Luxury Bottle" class="absolute inset-0 w-full h-full object-cover opacity-40">
+        
+        <div class="relative z-20 px-4">
+            <h1 class="text-5xl md:text-7xl font-serif mb-4">Flores Local <span class="accent-color">Drink</span></h1>
+            <h1 class="text-5xl md:text-7xl font-serif mb-4">Moke Sasimo<span class="accent-color"> 'Sana sini Mabok'</span></h1>
+            <p class="max-w-xl mx-auto text-zinc-300 mb-8 text-lg">Moke Sasimo: Menghadirkan kualitas murni dari jantung Flores dalam setiap tetesan yang elegan.</p>
+            <a href="#collection" class="bg-accent text-black px-8 py-4 font-bold rounded-full hover:scale-105 transition-transform inline-block">
+                LIHAT KOLEKSI
+            </a>
+        </div>
+    </header>
+
+    <!-- Product Grid Section -->
+    <section id="collection" class="py-24 px-6 max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-serif accent-color mb-2">Exclusive Selection</h2>
+            <p class="text-zinc-500">Pilih varian terbaik kami untuk momen berharga Anda</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+            
+            <!-- Product Loop -->
+            <template x-for="product in [
+                { name: 'Moke Sasimo Original', price: 'Rp 250.000', img: 'Gemini_Generated_Image_wgktlkwgktlkwgkt.png' },
+                { name: 'Moke Sasimo Gold Reserve', price: 'Rp 450.000', img: 'Gemini_Generated_Image_3rnvx93rnvx93rnv.png' },
+                { name: 'Moke Sasimo Merah', price: 'Rp 600.000', img: 'Gemini_Generated_Image_n0j3jsn0j3jsn0j3.png' },
+                { name: 'Moke Sasimo Bakar Manyala', price: 'Rp 350.000', img: 'Gemini_Generated_Image_a6dupza6dupza6du.png' },
+                { name: 'Moke Sasimo Premium', price: 'Rp 550.000', img: 'Gemini_Generated_Image_k3dlgik3dlgik3dl.png' },
+                { name: 'Moke Sasimo Special Edition 3 Rasa', price: 'Rp 750.000', img: 'Gemini_Generated_Image_r5ofzor5ofzor5of.png' }
+            ]">
+                <div class="group bg-zinc-900 border border-zinc-800 p-4 rounded-xl hover:border-accent transition duration-500">
+                    <div class="relative overflow-hidden rounded-lg mb-4 h-80">
+                        <img :src="product.img" :alt="product.name" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    </div>
+                    <h3 class="text-xl font-serif mb-1" x-text="product.name"></h3>
+                    <p class="text-zinc-400 mb-4 font-semibold" x-text="product.price"></p>
+                    <a :href="'https://wa.me/6281238030326?text=Halo, saya ingin memesan ' + product.name" 
+                       target="_blank"
+                       class="block text-center bg-transparent border border-accent accent-color py-2 rounded-lg hover:bg-accent hover:text-black transition duration-300 font-bold">
+                        Pesan via WhatsApp
+                    </a>
+                </div>
+            </template>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="footer" class="bg-black border-t border-zinc-800 py-16 px-6 mt-12">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-12 text-center md:text-left">
+            <div>
+                <h4 class="font-serif accent-color text-2xl mb-4">MOKE SASIMO</h4>
+                <p class="text-zinc-500 leading-relaxed text-sm">
+                    Mewakili semangat lokal Flores melalui metode distilasi tradisional yang disempurnakan.
+                </p>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-4 uppercase tracking-widest text-sm">Follow Us</h4>
+                <div class="flex justify-center md:justify-start space-x-4">
+                    <a href="#" class="text-zinc-400 hover:text-accent transition">Instagram</a>
+                    <a href="#" class="text-zinc-400 hover:text-accent transition">Facebook</a>
+                    <a href="#" class="text-zinc-400 hover:text-accent transition">TikTok</a>
+                </div>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-4 uppercase tracking-widest text-sm">Contact</h4>
+                <p class="text-zinc-500 text-sm">Flores, Labuan Bajo</p>
+                <p class="text-zinc-500 text-sm">contact@mokesasimo.com</p>
+                <p class="accent-color mt-4 font-bold text-sm">Nikmati Bertanggung Jawab. 21+</p>
+            </div>
+        </div>
+        <div class="text-center mt-16 pt-8 border-t border-zinc-900 text-zinc-600 text-xs">
+            &copy; 2026 Moke Sasimo. All Rights Reserved.
+        </div>
+    </footer>
+
+</body>
+</html>
